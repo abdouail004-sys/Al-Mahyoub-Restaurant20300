@@ -1,0 +1,1196 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F2C59" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>مطاعم وبروست المهيوب الحديث</title>
+  <!-- خط تجوال العربي الأنيق -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+  <!-- مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- مكتبة الأيقونات FontAwesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: {
+              900: '#091B3A',
+              800: '#0F2C59',
+              700: '#163D7A',
+              600: '#1B4F9C',
+              500: '#2563EB',
+              100: '#E6EEFA',
+              50: '#F4F7FC'
+            },
+            gold: {
+              500: '#D4AF37',
+              400: '#E5C158',
+              100: '#FAF3DC'
+            }
+          },
+          fontFamily: {
+            tajawal: ['Tajawal', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Tajawal', sans-serif;
+      background-color: #E2E8F0;
+      color: #0F2C59;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+    /* إطار تطبيق أندرويد متمركز على الشاشات الكبيرة وملء الشاشة على الجوال */
+    .android-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: #F4F7FC;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 0 40px rgba(9, 27, 58, 0.18);
+    }
+    @media (max-width: 480px) {
+      body {
+        background-color: #F4F7FC;
+      }
+      .android-shell {
+        box-shadow: none;
+      }
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    .royal-gradient {
+      background: linear-gradient(135deg, #091B3A 0%, #0F2C59 55%, #1B4F9C 100%);
+    }
+    /* تأثير ضغط ناعم بأسلوب أندرويد */
+    .tap-effect {
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+    .tap-effect:active {
+      transform: scale(0.96);
+      opacity: 0.9;
+    }
+    /* حركة انزلاق Bottom Sheet */
+    @keyframes slideUp {
+      from { transform: translateY(100%); }
+      to { transform: translateY(0); }
+    }
+    .sheet-animate {
+      animation: slideUp 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .safe-bottom {
+      padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+    }
+  </style>
+</head>
+<body>
+
+  <div class="android-shell">
+
+    <!-- ==================== الشريط العلوي الثابت (Android App Bar) ==================== -->
+    <header class="royal-gradient text-white shadow-md sticky top-0 z-30 px-3.5 py-3">
+      <div class="flex items-center justify-between gap-2.5">
+        <!-- الشعار والاسم والعنوان الوحيد -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-11 h-11 rounded-full bg-white border-2 border-gold-400 flex items-center justify-center shadow overflow-hidden shrink-0 p-0.5">
+            <img
+              id="headerLogoImg"
+              src="89321.jpg"
+              alt="شعار مطاعم وبروست المهيوب الحديث"
+              onerror="this.src='https://placehold.co/120x120/FFFFFF/0F2C59?text=MRB'"
+              class="w-full h-full object-contain rounded-full"
+            />
+          </div>
+          <div class="min-w-0">
+            <h1 class="font-extrabold text-[15px] leading-tight truncate">مطاعم وبروست المهيوب الحديث</h1>
+            <p class="text-[11px] text-blue-200 font-medium flex items-center gap-1 mt-0.5 truncate">
+              <i class="fa-solid fa-location-dot text-gold-400 text-[10px]"></i>
+              <span>صنعاء - شارع تعز - بعد جسر دار سلم</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- زر القفل / الإدارة -->
+        <button id="adminEntryBtn" onclick="openAdminGate()" class="tap-effect shrink-0 w-10 h-10 rounded-xl bg-white/15 hover:bg-white/25 border border-gold-400/40 flex items-center justify-center text-gold-400 cursor-pointer" title="دخول الإدارة">
+          <i id="adminIcon" class="fa-solid fa-lock text-sm"></i>
+        </button>
+      </div>
+    </header>
+
+    <!-- ==================== المحتوى الرئيسي ==================== -->
+    <main class="flex-1 px-3.5 pt-3.5 pb-24">
+
+      <!-- ==================== واجهة الزبائن ==================== -->
+      <div id="customerView">
+        <!-- شريط بحث سريع -->
+        <div class="relative mb-3">
+          <i class="fa-solid fa-magnifying-glass absolute right-3.5 top-1/2 -translate-y-1/2 text-royal-600/60 text-sm"></i>
+          <input
+            type="text"
+            id="searchInput"
+            oninput="renderMenu()"
+            placeholder="ابحث عن وجبتك (بروستد، شاورما، مشويات...)"
+            class="w-full bg-white border border-royal-100 rounded-2xl pr-10 pl-4 py-3 text-sm font-medium text-royal-900 shadow-sm focus:outline-none focus:ring-2 focus:ring-royal-600"
+          />
+        </div>
+
+        <!-- شريط التصنيفات الأفقي القابل للتمرير باللمس -->
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-2 mb-3" id="categoryBar">
+          <!-- يتم توليدها بالجافاسكربت -->
+        </div>
+
+        <!-- عنوان القسم وعدد الأصناف -->
+        <div class="flex items-center justify-between mb-3 px-0.5">
+          <h2 id="currentCategoryTitle" class="text-base font-extrabold text-royal-900 flex items-center gap-2">
+            <span class="w-1.5 h-5 bg-royal-800 rounded-full inline-block"></span>
+            <span>الكل</span>
+          </h2>
+          <span id="itemsCountBadge" class="text-[11px] font-bold bg-royal-100 text-royal-800 px-2.5 py-1 rounded-full">0 صنف</span>
+        </div>
+
+        <!-- قائمة بطاقات الطعام (تصميم عمودي مريح للجوال) -->
+        <div id="menuGrid" class="space-y-3">
+          <!-- يتم توليد البطاقات بالجافاسكربت -->
+        </div>
+
+        <!-- رسالة في حال عدم وجود نتائج -->
+        <div id="emptyMenuMsg" class="hidden text-center py-14 bg-white rounded-3xl border border-royal-100">
+          <i class="fa-solid fa-utensils text-3xl text-royal-100 mb-2"></i>
+          <p class="text-base font-bold text-royal-800">لا توجد أصناف مطابقة</p>
+          <p class="text-xs text-gray-500 mt-1">جرب البحث بكلمة أخرى أو اختر «الكل»</p>
+        </div>
+      </div>
+
+      <!-- ==================== لوحة تحكم الإدارة ==================== -->
+      <div id="adminView" class="hidden space-y-3.5">
+        <!-- بطاقة رأس الإدارة -->
+        <div class="royal-gradient text-white rounded-3xl p-4 shadow-md">
+          <div class="flex items-center justify-between mb-2">
+            <span class="inline-flex items-center gap-1.5 bg-gold-500/20 text-gold-100 px-2.5 py-1 rounded-full text-[11px] font-bold border border-gold-400/40">
+              <i class="fa-solid fa-shield-halved text-gold-400"></i>
+              وضع المدير مفعل
+            </span>
+            <button onclick="exitAdminMode()" class="tap-effect bg-white text-royal-900 px-3 py-1.5 rounded-xl text-xs font-extrabold cursor-pointer">
+              خروج
+            </button>
+          </div>
+          <h2 class="text-lg font-extrabold">إدارة القائمة والأسعار</h2>
+          <p class="text-xs text-blue-200 mt-0.5">التعديلات تُحفظ تلقائياً على هذا الجهاز.</p>
+          <div class="flex gap-2 mt-3">
+            <button onclick="openItemModal()" class="tap-effect flex-1 bg-emerald-600 hover:bg-emerald-700 text-white py-2.5 rounded-xl text-xs font-extrabold flex items-center justify-center gap-1.5 cursor-pointer shadow">
+              <i class="fa-solid fa-circle-plus text-sm"></i>
+              <span>إضافة صنف جديد</span>
+            </button>
+            <button onclick="openChangePinModal()" class="tap-effect bg-white/15 hover:bg-white/25 text-white border border-white/20 px-3.5 py-2.5 rounded-xl text-xs font-bold flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-key text-gold-400"></i>
+              <span>الرقم السري</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- قسم تغيير شعار المطعم -->
+        <div class="bg-white rounded-3xl border border-royal-100 shadow-sm p-3.5 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-12 h-12 rounded-full bg-white border-2 border-gold-400 shadow flex items-center justify-center overflow-hidden shrink-0 p-0.5">
+              <img
+                id="adminLogoPreview"
+                src="89321.jpg"
+                onerror="this.src='https://placehold.co/120x120/FFFFFF/0F2C59?text=MRB'"
+                alt="شعار المطعم"
+                class="w-full h-full object-contain rounded-full"
+              />
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-extrabold text-royal-900 text-sm">شعار المطعم</h3>
+              <p class="text-[11px] text-gray-500 truncate">اضغط لتغيير الشعار من الجوال</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <label class="tap-effect bg-royal-800 text-white px-3 py-2 rounded-xl text-xs font-bold cursor-pointer flex items-center gap-1">
+              <i class="fa-solid fa-camera text-gold-400"></i>
+              <span>تغيير</span>
+              <input type="file" id="logoFileInput" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+            </label>
+            <button type="button" onclick="resetLogoToDefault()" class="tap-effect bg-gray-100 text-gray-600 px-2.5 py-2 rounded-xl text-[11px] font-bold cursor-pointer" title="استعادة الافتراضي">
+              <i class="fa-solid fa-rotate-left"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- قائمة الأصناف الحالية للإدارة -->
+        <div class="bg-white rounded-3xl border border-royal-100 shadow-sm overflow-hidden">
+          <div class="px-4 py-3 border-b border-royal-100 flex items-center justify-between bg-royal-50/70">
+            <h3 class="font-extrabold text-royal-900 text-sm">الأصناف الحالية</h3>
+            <span id="adminTotalItems" class="text-xs font-black bg-royal-800 text-gold-400 px-2.5 py-0.5 rounded-full">0</span>
+          </div>
+          <div id="adminItemsList" class="divide-y divide-royal-50">
+            <!-- يتم توليدها بالجافاسكربت -->
+          </div>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ==================== شريط التنقل السفلي الثابت (Android Bottom Nav) ==================== -->
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] bg-white border-t border-royal-100 shadow-[0_-4px_20px_rgba(15,44,89,0.08)] z-40 safe-bottom">
+      <div class="grid grid-cols-4 h-16">
+        <!-- الرئيسية / القائمة -->
+        <button id="navHomeBtn" onclick="goHomeTab()" class="tap-effect flex flex-col items-center justify-center gap-0.5 text-royal-800 font-bold cursor-pointer">
+          <div class="px-4 py-1 rounded-full bg-royal-100 transition" id="navHomePill">
+            <i class="fa-solid fa-utensils text-base"></i>
+          </div>
+          <span class="text-[11px]">القائمة</span>
+        </button>
+
+        <!-- السلة مع عداد الأصناف -->
+        <button id="navCartBtn" onclick="openCartModal()" class="tap-effect flex flex-col items-center justify-center gap-0.5 text-gray-500 font-bold cursor-pointer relative">
+          <div class="px-4 py-1 rounded-full transition relative">
+            <i class="fa-solid fa-basket-shopping text-base"></i>
+            <span id="navCartBadge" class="hidden absolute -top-1 right-1.5 bg-red-600 text-white text-[10px] font-black min-w-[18px] h-[18px] px-1 rounded-full flex items-center justify-center border-2 border-white">0</span>
+          </div>
+          <span class="text-[11px]">السلة</span>
+        </button>
+
+        <!-- تواصل / اتصال -->
+        <button id="navContactBtn" onclick="openContactSheet()" class="tap-effect flex flex-col items-center justify-center gap-0.5 text-gray-500 font-bold cursor-pointer">
+          <div class="px-4 py-1 rounded-full transition">
+            <i class="fa-solid fa-phone-volume text-base"></i>
+          </div>
+          <span class="text-[11px]">تواصل</span>
+        </button>
+
+        <!-- الإدارة -->
+        <button id="navAdminBtn" onclick="openAdminGate()" class="tap-effect flex flex-col items-center justify-center gap-0.5 text-gray-500 font-bold cursor-pointer">
+          <div class="px-4 py-1 rounded-full transition" id="navAdminPill">
+            <i class="fa-solid fa-shield-halved text-base"></i>
+          </div>
+          <span class="text-[11px]">الإدارة</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ==================== نافذة السلة المنزلقة (Android Bottom Sheet) ==================== -->
+  <div id="cartModal" class="fixed inset-0 z-50 hidden bg-royal-900/70 backdrop-blur-[2px] flex items-end justify-center">
+    <div class="sheet-animate bg-white w-full max-w-[480px] max-h-[90vh] rounded-t-3xl shadow-2xl flex flex-col overflow-hidden">
+      <!-- مقبض السحب بأسلوب أندرويد -->
+      <div class="pt-2.5 pb-1 flex justify-center bg-royal-900">
+        <div class="w-10 h-1 rounded-full bg-white/30"></div>
+      </div>
+      <!-- رأس النافذة -->
+      <div class="royal-gradient text-white px-4 py-3 flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-receipt text-gold-400 text-lg"></i>
+          <h3 class="font-extrabold text-base">سلة الطلب وإتمام الشراء</h3>
+        </div>
+        <button onclick="closeCartModal()" class="tap-effect w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-white cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- محتوى السلة -->
+      <div class="overflow-y-auto p-4 space-y-4 flex-1">
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="font-extrabold text-royal-900 text-sm">الأصناف المختارة</h4>
+            <button type="button" onclick="clearCart()" class="text-xs font-bold text-red-600 cursor-pointer">تفريغ السلة</button>
+          </div>
+          <div id="cartItemsContainer" class="space-y-2 bg-royal-50 p-2.5 rounded-2xl border border-royal-100">
+            <!-- يتم توليدها بالجافاسكربت -->
+          </div>
+        </div>
+
+        <!-- نموذج بيانات الزبون -->
+        <form id="checkoutForm" onsubmit="submitOrderToWhatsApp(event)" class="space-y-3.5">
+          <h4 class="font-extrabold text-royal-900 text-sm border-t border-royal-100 pt-3">بيانات التوصيل</h4>
+
+          <div>
+            <label class="block text-xs font-bold text-royal-800 mb-1">الاسم الكامل <span class="text-red-500">*</span></label>
+            <input type="text" id="custName" required placeholder="مثال: محمد أحمد علي" class="w-full border border-royal-100 bg-royal-50/40 rounded-2xl px-3.5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-royal-600">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-royal-800 mb-1">رقم الجوال <span class="text-red-500">*</span></label>
+            <input type="tel" id="custPhone" required placeholder="77xxxxxxx" class="w-full border border-royal-100 bg-royal-50/40 rounded-2xl px-3.5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-royal-600 text-right" dir="ltr">
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-royal-800 mb-1">العنوان التفصيلي <span class="text-red-500">*</span></label>
+            <input type="text" id="custAddress" required placeholder="الحي، الشارع، أقرب معلم" class="w-full border border-royal-100 bg-royal-50/40 rounded-2xl px-3.5 py-3 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-royal-600">
+          </div>
+
+          <!-- طريقة التسديد -->
+          <div>
+            <label class="block text-xs font-bold text-royal-800 mb-2">طريقة الدفع <span class="text-red-500">*</span></label>
+            <div class="grid grid-cols-2 gap-2">
+              <label class="tap-effect flex items-center gap-2 p-3 rounded-2xl border-2 border-royal-100 cursor-pointer has-[:checked]:border-royal-700 has-[:checked]:bg-royal-50">
+                <input type="radio" name="paymentMethod" value="التسديد عبر جيب" checked class="w-4 h-4 accent-royal-800 shrink-0">
+                <span class="font-extrabold text-xs text-royal-900">التسديد عبر جيب</span>
+              </label>
+
+              <label class="tap-effect flex items-center gap-2 p-3 rounded-2xl border-2 border-royal-100 cursor-pointer has-[:checked]:border-royal-700 has-[:checked]:bg-royal-50">
+                <input type="radio" name="paymentMethod" value="الدفع عند الاستلام" class="w-4 h-4 accent-royal-800 shrink-0">
+                <span class="font-extrabold text-xs text-royal-900">الدفع عند الاستلام</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- ملاحظات إضافية -->
+          <div>
+            <label class="block text-xs font-bold text-royal-800 mb-1 flex items-center gap-1.5">
+              <i class="fa-regular fa-note-sticky text-royal-600"></i>
+              ملاحظات إضافية على الطلب (اختياري)
+            </label>
+            <textarea id="custNotes" rows="2" placeholder="بدون شطة، زيادة ثوم، خبز محمص..." class="w-full border border-royal-100 bg-royal-50/40 rounded-2xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-royal-600"></textarea>
+          </div>
+
+          <!-- ملخص الإجمالي -->
+          <div class="bg-royal-900 text-white rounded-2xl p-3.5 flex items-center justify-between">
+            <div>
+              <p class="text-xs text-blue-200">الإجمالي الكلي</p>
+              <p class="text-[10px] text-blue-300">لا يشمل رسوم التوصيل</p>
+            </div>
+            <div>
+              <span id="modalGrandTotal" class="text-2xl font-black text-gold-400">0</span>
+              <span class="text-xs font-bold text-white mr-1">ر.ي</span>
+            </div>
+          </div>
+
+          <!-- زر إرسال الطلب عبر الواتساب -->
+          <button type="submit" class="tap-effect w-full bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-base py-4 rounded-2xl shadow-lg flex items-center justify-center gap-2 cursor-pointer safe-bottom">
+            <i class="fa-brands fa-whatsapp text-2xl"></i>
+            <span>إرسال الطلب عبر الواتساب</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة التواصل السريع (Bottom Sheet) ==================== -->
+  <div id="contactSheet" class="fixed inset-0 z-50 hidden bg-royal-900/70 backdrop-blur-[2px] flex items-end justify-center">
+    <div class="sheet-animate bg-white w-full max-w-[480px] rounded-t-3xl shadow-2xl overflow-hidden safe-bottom">
+      <div class="pt-2.5 pb-1 flex justify-center">
+        <div class="w-10 h-1 rounded-full bg-gray-300"></div>
+      </div>
+      <div class="px-5 pt-2 pb-5 space-y-4">
+        <div class="flex items-center justify-between">
+          <h3 class="font-extrabold text-lg text-royal-900">تواصل معنا</h3>
+          <button onclick="closeContactSheet()" class="tap-effect w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-gray-600 cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="bg-royal-50 p-3.5 rounded-2xl border border-royal-100 flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-royal-800 text-gold-400 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-location-dot"></i>
+          </div>
+          <div>
+            <p class="text-[11px] font-bold text-royal-600">عنوان المطعم</p>
+            <p class="text-sm font-extrabold text-royal-900">صنعاء - شارع تعز - بعد جسر دار سلم</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <a href="tel:779506077" class="tap-effect bg-royal-800 text-white py-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow">
+            <i class="fa-solid fa-phone"></i>
+            <span>اتصال 779506077</span>
+          </a>
+          <a href="https://wa.me/967779506077" target="_blank" rel="noopener noreferrer" class="tap-effect bg-emerald-600 text-white py-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow">
+            <i class="fa-brands fa-whatsapp text-lg"></i>
+            <span>محادثة واتساب</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة إدخال الرقم السري للإدارة ==================== -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden bg-royal-900/75 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl shadow-2xl overflow-hidden">
+      <div class="royal-gradient text-white p-5 text-center">
+        <div class="w-12 h-12 rounded-2xl bg-gold-500/20 border border-gold-400/50 flex items-center justify-center mx-auto mb-2">
+          <i class="fa-solid fa-lock text-gold-400 text-xl"></i>
+        </div>
+        <h3 class="font-extrabold text-base">دخول الإدارة فقط</h3>
+        <p class="text-xs text-blue-200 mt-1">أدخل الرقم السري للتحكم بالأسعار والأصناف</p>
+      </div>
+      <form onsubmit="verifyAdminPin(event)" class="p-5 space-y-3.5">
+        <input type="password" id="adminPinInput" inputmode="numeric" placeholder="• • • •" class="w-full text-center text-2xl tracking-widest font-black border-2 border-royal-100 rounded-2xl py-3 focus:outline-none focus:border-royal-700">
+        <p id="pinErrorMsg" class="hidden text-center text-xs font-bold text-red-600">الرقم السري غير صحيح!</p>
+        <div class="flex gap-2">
+          <button type="button" onclick="closePinModal()" class="tap-effect flex-1 bg-gray-100 text-gray-700 font-bold py-3 rounded-2xl cursor-pointer">إلغاء</button>
+          <button type="submit" class="tap-effect flex-1 bg-royal-800 text-white font-extrabold py-3 rounded-2xl cursor-pointer">دخول</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة إضافة / تعديل صنف (Bottom Sheet) ==================== -->
+  <div id="itemModal" class="fixed inset-0 z-50 hidden bg-royal-900/75 backdrop-blur-[2px] flex items-end justify-center">
+    <div class="sheet-animate bg-white w-full max-w-[480px] max-h-[92vh] rounded-t-3xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="pt-2.5 pb-1 flex justify-center bg-royal-900">
+        <div class="w-10 h-1 rounded-full bg-white/30"></div>
+      </div>
+      <div class="royal-gradient text-white px-4 py-3 flex items-center justify-between shrink-0">
+        <h3 id="itemModalTitle" class="font-extrabold text-base">إضافة صنف جديد</h3>
+        <button onclick="closeItemModal()" class="tap-effect w-8 h-8 rounded-full bg-white/15 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <form onsubmit="saveMenuItem(event)" class="p-4 space-y-3.5 overflow-y-auto flex-1 safe-bottom">
+        <input type="hidden" id="editItemId">
+
+        <div>
+          <label class="block text-xs font-bold text-royal-800 mb-1">اسم الصنف <span class="text-red-500">*</span></label>
+          <input type="text" id="itemNameInput" required placeholder="مثال: بروستد حار 4 قطع" class="w-full border border-royal-100 rounded-2xl px-3.5 py-2.5 text-sm font-bold focus:outline-none focus:ring-2 focus:ring-royal-600">
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-royal-800 mb-1">القسم <span class="text-red-500">*</span></label>
+            <select id="itemCategoryInput" required class="w-full border border-royal-100 rounded-2xl px-3 py-2.5 text-sm font-bold bg-white focus:outline-none focus:ring-2 focus:ring-royal-600">
+              <option value="broast">بروستد</option>
+              <option value="shawarma">شاورما</option>
+              <option value="grill">مشويات</option>
+              <option value="arabic">وجبات عربية</option>
+              <option value="appetizers">مقبلات</option>
+              <option value="drinks">مشروبات</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-royal-800 mb-1">السعر (ر.ي) <span class="text-red-500">*</span></label>
+            <input type="number" id="itemPriceInput" required min="1" placeholder="2500" class="w-full border border-royal-100 rounded-2xl px-3.5 py-2.5 text-sm font-black text-royal-900 focus:outline-none focus:ring-2 focus:ring-royal-600">
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-royal-800 mb-1">وصف مختصر</label>
+          <textarea id="itemDescInput" rows="2" placeholder="يقدم مع البطاطس والثومية والخبز..." class="w-full border border-royal-100 rounded-2xl px-3.5 py-2.5 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-royal-600"></textarea>
+        </div>
+
+        <div class="bg-royal-50 p-3 rounded-2xl border border-royal-100 space-y-2.5">
+          <label class="block text-xs font-extrabold text-royal-900">صورة الصنف (رفع من الجوال أو رابط)</label>
+          <div class="flex items-center gap-3">
+            <img id="itemImgPreview" src="https://placehold.co/150x150/0F2C59/FFFFFF?text=صورة" alt="معاينة" class="w-16 h-16 rounded-xl object-cover border border-royal-100 shrink-0 bg-white">
+            <div class="flex-1 space-y-2">
+              <label class="tap-effect inline-flex items-center gap-1.5 bg-royal-800 text-white px-3 py-2 rounded-xl text-xs font-bold cursor-pointer">
+                <i class="fa-solid fa-camera text-gold-400"></i>
+                <span>اختر صورة من الجوال</span>
+                <input type="file" id="itemFileInput" accept="image/*" onchange="handleImageUpload(event)" class="hidden">
+              </label>
+              <input type="url" id="itemImageUrlInput" oninput="previewImageUrl()" placeholder="أو الصق رابط صورة (https://...)" class="w-full border border-royal-100 bg-white rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-royal-600" dir="ltr">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeItemModal()" class="tap-effect flex-1 bg-gray-100 text-gray-700 font-bold py-3 rounded-2xl cursor-pointer">إلغاء</button>
+          <button type="submit" class="tap-effect flex-1 bg-emerald-600 text-white font-extrabold py-3 rounded-2xl shadow cursor-pointer">حفظ الصنف</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة تغيير الرقم السري ==================== -->
+  <div id="changePinModal" class="fixed inset-0 z-50 hidden bg-royal-900/75 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-xs rounded-3xl shadow-2xl overflow-hidden">
+      <div class="royal-gradient text-white p-4 text-center">
+        <h3 class="font-extrabold text-base">تغيير الرقم السري للإدارة</h3>
+      </div>
+      <form onsubmit="saveNewPin(event)" class="p-5 space-y-3">
+        <div>
+          <label class="block text-xs font-bold text-royal-800 mb-1">الرقم السري الجديد</label>
+          <input type="password" id="newPinInput" required minlength="4" inputmode="numeric" placeholder="4 أرقام على الأقل" class="w-full border border-royal-100 rounded-2xl px-3.5 py-2.5 text-center font-bold focus:outline-none focus:ring-2 focus:ring-royal-600">
+        </div>
+        <div class="flex gap-2 pt-1">
+          <button type="button" onclick="closeChangePinModal()" class="tap-effect flex-1 bg-gray-100 text-gray-700 font-bold py-2.5 rounded-2xl cursor-pointer">إلغاء</button>
+          <button type="submit" class="tap-effect flex-1 bg-royal-800 text-white font-extrabold py-2.5 rounded-2xl cursor-pointer">تحديث</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- رسالة إشعار عائمة (Toast بأسلوب أندرويد Snackbar) -->
+  <div id="toastBox" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-[60] hidden bg-royal-900 text-white px-4 py-2.5 rounded-2xl shadow-xl border border-gold-400/40 text-xs font-bold flex items-center gap-2 whitespace-nowrap">
+    <i class="fa-solid fa-circle-check text-gold-400"></i>
+    <span id="toastText"></span>
+  </div>
+
+  <script>
+    // ================== الإعدادات والبيانات الافتراضية ==================
+    const WHATSAPP_NUMBER = '967779506077';
+    const STORAGE_KEY_MENU = 'almahyob_menu_v2';
+    const STORAGE_KEY_PIN = 'almahyob_admin_pin_v1';
+    const STORAGE_KEY_LOGO = 'almahyob_logo_v1';
+    const DEFAULT_LOGO = '89321.jpg';
+    const DEFAULT_PIN = '1234';
+
+    const CATEGORIES = [
+      { id: 'all', name: 'الكل', icon: 'fa-border-all' },
+      { id: 'broast', name: 'بروستد', icon: 'fa-drumstick-bite' },
+      { id: 'shawarma', name: 'شاورما', icon: 'fa-burger' },
+      { id: 'grill', name: 'مشويات', icon: 'fa-fire' },
+      { id: 'arabic', name: 'وجبات عربية', icon: 'fa-bowl-food' },
+      { id: 'appetizers', name: 'مقبلات', icon: 'fa-plate-wheat' },
+      { id: 'drinks', name: 'مشروبات', icon: 'fa-mug-saucer' }
+    ];
+
+    const DEFAULT_MENU_ITEMS = [
+      {
+        id: '1',
+        name: 'بروستد المهيوب عادي (4 قطع)',
+        category: 'broast',
+        price: 2500,
+        description: '4 قطع دجاج مقرمش مع بطاطس مقلية وثومية وخبز.',
+        image: 'https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: '2',
+        name: 'بروستد حار سبايسي (4 قطع)',
+        category: 'broast',
+        price: 2600,
+        description: 'قطع دجاج مقرمشة وحارة لعشاق النكهة القوية.',
+        image: 'https://images.unsplash.com/photo-1562967914-608f82629710?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: '3',
+        name: 'شاورما عربي دجاج',
+        category: 'shawarma',
+        price: 1800,
+        description: 'شاورما دجاج مقطعة تقدم مع البطاطس والمخلل والثومية.',
+        image: 'https://images.unsplash.com/photo-1529006557810-274b9b2fc783?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: '4',
+        name: 'نصف شواية دجاج مع الأرز',
+        category: 'grill',
+        price: 2200,
+        description: 'دجاج مشوي بتتبيلة عربية مع أرز بخاري أو مندي.',
+        image: 'https://images.unsplash.com/photo-1598515214211-89d3c73ae83b?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: '5',
+        name: 'نفر مندي لحم بلدي',
+        category: 'arabic',
+        price: 6000,
+        description: 'لحم بلدي طازج مطهو على طريقة المندي اليمني الأصيل.',
+        image: 'https://images.unsplash.com/photo-1633945274405-b6c8069047b0?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: '6',
+        name: 'صحن بطاطس مقلية مقرمشة',
+        category: 'appetizers',
+        price: 600,
+        description: 'بطاطس طازجة مقرمشة تقدم مع كاتشب وثومية.',
+        image: 'https://images.unsplash.com/photo-1573080496219-bb080dd4f877?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: '7',
+        name: 'عصير مانجو طازج',
+        category: 'drinks',
+        price: 600,
+        description: 'عصير مانجو يمني طبيعي 100% بارد ومنعش.',
+        image: 'https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=600&q=80'
+      },
+      {
+        id: '8',
+        name: 'بيبسي بارد',
+        category: 'drinks',
+        price: 300,
+        description: 'مشروب غازي بارد ومنعش.',
+        image: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=600&q=80'
+      }
+    ];
+
+    // ================== حالة التطبيق ==================
+    let menuItems = [];
+    let cart = {};
+    let selectedCategory = 'all';
+    let isAdminMode = false;
+    let uploadedBase64Image = '';
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLogoFromStorage();
+      loadMenuFromStorage();
+      renderCategories();
+      renderMenu();
+      updateCartUI();
+    });
+
+    // ================== إدارة الشعار ==================
+    function applyLogoToUI(src) {
+      const logoSrc = src || DEFAULT_LOGO;
+      const headerImg = document.getElementById('headerLogoImg');
+      const adminPreview = document.getElementById('adminLogoPreview');
+      if (headerImg) headerImg.src = logoSrc;
+      if (adminPreview) adminPreview.src = logoSrc;
+    }
+
+    function loadLogoFromStorage() {
+      try {
+        applyLogoToUI(localStorage.getItem(STORAGE_KEY_LOGO) || DEFAULT_LOGO);
+      } catch (e) {
+        applyLogoToUI(DEFAULT_LOGO);
+      }
+    }
+
+    function handleLogoUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        try {
+          localStorage.setItem(STORAGE_KEY_LOGO, evt.target.result);
+          applyLogoToUI(evt.target.result);
+          showToast('تم تحديث شعار المطعم بنجاح');
+        } catch (err) {
+          showToast('حجم الصورة كبير، اختر صورة أصغر');
+        }
+      };
+      reader.readAsDataURL(file);
+      e.target.value = '';
+    }
+
+    function resetLogoToDefault() {
+      try { localStorage.removeItem(STORAGE_KEY_LOGO); } catch (e) {}
+      applyLogoToUI(DEFAULT_LOGO);
+      showToast('تمت استعادة الشعار الافتراضي');
+    }
+
+    // ================== إدارة القائمة في localStorage ==================
+    function loadMenuFromStorage() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY_MENU);
+        if (saved) {
+          menuItems = JSON.parse(saved);
+        } else {
+          menuItems = [...DEFAULT_MENU_ITEMS];
+          saveMenuToStorage();
+        }
+      } catch (e) {
+        menuItems = [...DEFAULT_MENU_ITEMS];
+      }
+    }
+
+    function saveMenuToStorage() {
+      try {
+        localStorage.setItem(STORAGE_KEY_MENU, JSON.stringify(menuItems));
+      } catch (e) {
+        showToast('تعذر الحفظ بسبب مساحة التخزين');
+      }
+    }
+
+    function getAdminPin() {
+      return localStorage.getItem(STORAGE_KEY_PIN) || DEFAULT_PIN;
+    }
+
+    // ================== Toast Notification ==================
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      document.getElementById('toastText').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.add('hidden'), 2400);
+    }
+
+    // ================== التنقل السفلي ==================
+    function updateBottomNavActive(tab) {
+      const homeBtn = document.getElementById('navHomeBtn');
+      const homePill = document.getElementById('navHomePill');
+      const adminBtn = document.getElementById('navAdminBtn');
+      const adminPill = document.getElementById('navAdminPill');
+
+      if (tab === 'admin') {
+        homeBtn.className = 'tap-effect flex flex-col items-center justify-center gap-0.5 text-gray-500 font-bold cursor-pointer';
+        homePill.className = 'px-4 py-1 rounded-full transition';
+        adminBtn.className = 'tap-effect flex flex-col items-center justify-center gap-0.5 text-royal-800 font-bold cursor-pointer';
+        adminPill.className = 'px-4 py-1 rounded-full bg-royal-100 transition';
+      } else {
+        homeBtn.className = 'tap-effect flex flex-col items-center justify-center gap-0.5 text-royal-800 font-bold cursor-pointer';
+        homePill.className = 'px-4 py-1 rounded-full bg-royal-100 transition';
+        adminBtn.className = 'tap-effect flex flex-col items-center justify-center gap-0.5 text-gray-500 font-bold cursor-pointer';
+        adminPill.className = 'px-4 py-1 rounded-full transition';
+      }
+    }
+
+    function goHomeTab() {
+      if (isAdminMode) exitAdminMode();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openContactSheet() {
+      document.getElementById('contactSheet').classList.remove('hidden');
+    }
+
+    function closeContactSheet() {
+      document.getElementById('contactSheet').classList.add('hidden');
+    }
+
+    // ================== التصنيفات ==================
+    function renderCategories() {
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const active = selectedCategory === cat.id;
+        return `
+          <button
+            onclick="selectCategory('${cat.id}')"
+            class="tap-effect shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold cursor-pointer border ${
+              active
+                ? 'bg-royal-800 text-white border-royal-800 shadow-sm'
+                : 'bg-white text-royal-800 border-royal-100'
+            }"
+          >
+            <i class="fa-solid ${cat.icon} ${active ? 'text-gold-400' : 'text-royal-600'}"></i>
+            <span>${cat.name}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectCategory(catId) {
+      selectedCategory = catId;
+      const catObj = CATEGORIES.find(c => c.id === catId);
+      document.getElementById('currentCategoryTitle').innerHTML = `
+        <span class="w-1.5 h-5 bg-royal-800 rounded-full inline-block"></span>
+        <span>${catObj ? catObj.name : 'الكل'}</span>
+      `;
+      renderCategories();
+      renderMenu();
+    }
+
+    // ================== عرض بطاقات الطعام للزبائن (تصميم أندرويد مريح) ==================
+    function renderMenu() {
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const grid = document.getElementById('menuGrid');
+      const emptyMsg = document.getElementById('emptyMenuMsg');
+
+      const filtered = menuItems.filter(item => {
+        const matchCat = selectedCategory === 'all' || item.category === selectedCategory;
+        const matchQuery = !query || item.name.toLowerCase().includes(query) || (item.description && item.description.toLowerCase().includes(query));
+        return matchCat && matchQuery;
+      });
+
+      document.getElementById('itemsCountBadge').textContent = `${filtered.length} صنف`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyMsg.classList.remove('hidden');
+        return;
+      }
+
+      emptyMsg.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        const fallbackImg = 'https://placehold.co/300x300/0F2C59/FFFFFF?text=المهيوب';
+        const imgSrc = item.image || fallbackImg;
+        return `
+          <div class="bg-white rounded-3xl p-3 border border-royal-100 shadow-sm flex items-center gap-3">
+            <!-- صورة الصنف -->
+            <div class="w-24 h-24 rounded-2xl overflow-hidden bg-royal-50 shrink-0 relative">
+              <img
+                src="${imgSrc}"
+                alt="${escapeHtml(item.name)}"
+                onerror="this.src='${fallbackImg}'"
+                class="w-full h-full object-cover"
+              />
+            </div>
+
+            <!-- تفاصيل الصنف وزر الإضافة -->
+            <div class="flex-1 min-w-0 flex flex-col justify-between min-h-[96px]">
+              <div>
+                <h3 class="font-extrabold text-royal-900 text-sm leading-snug line-clamp-1">${escapeHtml(item.name)}</h3>
+                <p class="text-[11px] text-gray-500 mt-0.5 line-clamp-2 leading-relaxed">${escapeHtml(item.description || '')}</p>
+              </div>
+
+              <div class="flex items-center justify-between gap-2 mt-2">
+                <span class="font-black text-royal-800 text-sm">
+                  ${Number(item.price).toLocaleString('en-US')} <span class="text-[11px] font-bold text-royal-600">ر.ي</span>
+                </span>
+
+                ${qty === 0 ? `
+                  <button
+                    onclick="changeQty('${item.id}', 1)"
+                    class="tap-effect bg-royal-800 text-white text-xs font-extrabold px-3.5 py-2 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-sm"
+                  >
+                    <i class="fa-solid fa-plus text-gold-400"></i>
+                    <span>إضافة</span>
+                  </button>
+                ` : `
+                  <div class="flex items-center gap-1 bg-royal-50 border border-royal-200 rounded-xl p-0.5">
+                    <button onclick="changeQty('${item.id}', 1)" class="tap-effect w-8 h-8 bg-royal-800 text-white rounded-lg font-black text-sm flex items-center justify-center cursor-pointer">+</button>
+                    <span class="w-6 text-center font-black text-royal-900 text-sm">${qty}</span>
+                    <button onclick="changeQty('${item.id}', -1)" class="tap-effect w-8 h-8 bg-white text-red-600 border border-red-200 rounded-lg font-black text-sm flex items-center justify-center cursor-pointer">-</button>
+                  </div>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ================== إدارة السلة ==================
+    function changeQty(itemId, delta) {
+      const next = (cart[itemId] || 0) + delta;
+      if (next <= 0) {
+        delete cart[itemId];
+      } else {
+        cart[itemId] = next;
+        if (delta > 0 && next === 1) {
+          showToast('تمت إضافة الصنف للسلة');
+        }
+      }
+      renderMenu();
+      updateCartUI();
+      if (!document.getElementById('cartModal').classList.contains('hidden')) {
+        renderCartModalItems();
+      }
+    }
+
+    function clearCart() {
+      cart = {};
+      renderMenu();
+      updateCartUI();
+      renderCartModalItems();
+      closeCartModal();
+      showToast('تم تفريغ السلة');
+    }
+
+    function getCartSummary() {
+      let totalQty = 0;
+      let totalPrice = 0;
+      const items = [];
+      for (const [id, qty] of Object.entries(cart)) {
+        const product = menuItems.find(m => m.id === id);
+        if (product && qty > 0) {
+          totalQty += qty;
+          totalPrice += product.price * qty;
+          items.push({ ...product, qty, subtotal: product.price * qty });
+        }
+      }
+      return { totalQty, totalPrice, items };
+    }
+
+    function updateCartUI() {
+      const { totalQty, totalPrice } = getCartSummary();
+      const badge = document.getElementById('navCartBadge');
+      badge.textContent = totalQty;
+      if (totalQty > 0) {
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+      document.getElementById('modalGrandTotal').textContent = totalPrice.toLocaleString('en-US');
+    }
+
+    function openCartModal() {
+      const { totalQty } = getCartSummary();
+      if (totalQty === 0) {
+        showToast('السلة فارغة، أضف وجبة أولاً');
+        return;
+      }
+      renderCartModalItems();
+      document.getElementById('cartModal').classList.remove('hidden');
+    }
+
+    function closeCartModal() {
+      document.getElementById('cartModal').classList.add('hidden');
+    }
+
+    function renderCartModalItems() {
+      const { items, totalPrice } = getCartSummary();
+      const container = document.getElementById('cartItemsContainer');
+      document.getElementById('modalGrandTotal').textContent = totalPrice.toLocaleString('en-US');
+
+      if (items.length === 0) {
+        container.innerHTML = `<p class="text-center text-xs text-gray-500 py-3">السلة فارغة</p>`;
+        return;
+      }
+
+      container.innerHTML = items.map(item => `
+        <div class="flex items-center justify-between gap-2 bg-white p-2.5 rounded-xl border border-royal-100">
+          <div class="flex-1 min-w-0">
+            <p class="font-bold text-xs text-royal-900 truncate">${escapeHtml(item.name)}</p>
+            <p class="text-[11px] text-royal-600 font-bold">${item.price.toLocaleString('en-US')} × ${item.qty} = ${item.subtotal.toLocaleString('en-US')} ر.ي</p>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button type="button" onclick="changeQty('${item.id}', -1)" class="tap-effect w-7 h-7 bg-red-50 text-red-600 rounded-lg font-black text-sm cursor-pointer">-</button>
+            <span class="w-5 text-center font-black text-xs">${item.qty}</span>
+            <button type="button" onclick="changeQty('${item.id}', 1)" class="tap-effect w-7 h-7 bg-royal-800 text-white rounded-lg font-black text-sm cursor-pointer">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ================== إرسال الطلب عبر الواتساب ==================
+    function submitOrderToWhatsApp(e) {
+      e.preventDefault();
+      const { items, totalPrice } = getCartSummary();
+      if (items.length === 0) {
+        showToast('السلة فارغة!');
+        return;
+      }
+
+      const name = document.getElementById('custName').value.trim();
+      const phone = document.getElementById('custPhone').value.trim();
+      const address = document.getElementById('custAddress').value.trim();
+      const notes = document.getElementById('custNotes').value.trim();
+      const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked')?.value || 'الدفع عند الاستلام';
+
+      let message = `*طلب جديد - مطاعم وبروست المهيوب الحديث*\n`;
+      message += `──────────────────\n`;
+      message += `*الأصناف المطلوبة:*\n`;
+      items.forEach((item, idx) => {
+        message += `${idx + 1}. ${item.name}\n   الكمية: ${item.qty} | السعر: ${item.subtotal.toLocaleString('en-US')} ر.ي\n`;
+      });
+      message += `──────────────────\n`;
+      message += `*الإجمالي الكلي:* ${totalPrice.toLocaleString('en-US')} ريال يمني\n`;
+      message += `*طريقة الدفع:* ${paymentMethod}\n`;
+      message += `──────────────────\n`;
+      message += `*بيانات الزبون:*\n`;
+      message += `👤 الاسم: ${name}\n`;
+      message += `📱 الجوال: ${phone}\n`;
+      message += `📍 العنوان: ${address}\n`;
+      if (notes) {
+        message += `📝 ملاحظات: ${notes}\n`;
+      }
+      message += `──────────────────\n`;
+      message += `صنعاء - شارع تعز - بعد جسر دار سلم`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, '_blank');
+    }
+
+    // ================== نظام الإدارة المحمي برقم سري ==================
+    function openAdminGate() {
+      if (isAdminMode) {
+        exitAdminMode();
+        return;
+      }
+      document.getElementById('adminPinInput').value = '';
+      document.getElementById('pinErrorMsg').classList.add('hidden');
+      document.getElementById('pinModal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('adminPinInput').focus(), 100);
+    }
+
+    function closePinModal() {
+      document.getElementById('pinModal').classList.add('hidden');
+    }
+
+    function verifyAdminPin(e) {
+      e.preventDefault();
+      if (document.getElementById('adminPinInput').value.trim() === getAdminPin()) {
+        closePinModal();
+        enterAdminMode();
+      } else {
+        document.getElementById('pinErrorMsg').classList.remove('hidden');
+      }
+    }
+
+    function enterAdminMode() {
+      isAdminMode = true;
+      document.getElementById('customerView').classList.add('hidden');
+      document.getElementById('adminView').classList.remove('hidden');
+      document.getElementById('adminIcon').className = 'fa-solid fa-lock-open text-sm';
+      updateBottomNavActive('admin');
+      renderAdminList();
+      showToast('مرحباً بك في لوحة الإدارة');
+    }
+
+    function exitAdminMode() {
+      isAdminMode = false;
+      document.getElementById('adminView').classList.add('hidden');
+      document.getElementById('customerView').classList.remove('hidden');
+      document.getElementById('adminIcon').className = 'fa-solid fa-lock text-sm';
+      updateBottomNavActive('home');
+      renderMenu();
+      updateCartUI();
+    }
+
+    function renderAdminList() {
+      document.getElementById('adminTotalItems').textContent = menuItems.length;
+      const list = document.getElementById('adminItemsList');
+
+      if (menuItems.length === 0) {
+        list.innerHTML = `<p class="text-center py-8 text-xs text-gray-500 font-bold">لا توجد أصناف حالياً</p>`;
+        return;
+      }
+
+      const catNames = {};
+      CATEGORIES.forEach(c => catNames[c.id] = c.name);
+
+      list.innerHTML = menuItems.map(item => `
+        <div class="p-3 flex items-center gap-2.5">
+          <img
+            src="${item.image || 'https://placehold.co/100x100/0F2C59/FFFFFF?text=صورة'}"
+            onerror="this.src='https://placehold.co/100x100/0F2C59/FFFFFF?text=صورة'"
+            class="w-14 h-14 rounded-2xl object-cover border border-royal-100 shrink-0"
+          />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-extrabold text-royal-900 text-xs truncate">${escapeHtml(item.name)}</h4>
+            <div class="flex items-center gap-1.5 mt-1">
+              <span class="text-[10px] font-bold bg-royal-100 text-royal-800 px-2 py-0.5 rounded-md">${catNames[item.category] || 'عام'}</span>
+              <span class="text-[11px] font-black text-emerald-700">${Number(item.price).toLocaleString('en-US')} ر.ي</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-1 shrink-0">
+            <button onclick="openItemModal('${item.id}')" class="tap-effect bg-royal-800 text-white w-9 h-9 rounded-xl flex items-center justify-center text-xs cursor-pointer" title="تعديل">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+            <button onclick="deleteMenuItem('${item.id}')" class="tap-effect bg-red-50 text-red-600 border border-red-200 w-9 h-9 rounded-xl flex items-center justify-center text-xs cursor-pointer" title="حذف">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // ================== إضافة وتعديل وحذف الأصناف ==================
+    function openItemModal(itemId = '') {
+      uploadedBase64Image = '';
+      document.getElementById('itemFileInput').value = '';
+
+      if (itemId) {
+        const item = menuItems.find(m => m.id === itemId);
+        if (!item) return;
+        document.getElementById('itemModalTitle').textContent = 'تعديل الصنف والسعر';
+        document.getElementById('editItemId').value = item.id;
+        document.getElementById('itemNameInput').value = item.name;
+        document.getElementById('itemCategoryInput').value = item.category;
+        document.getElementById('itemPriceInput').value = item.price;
+        document.getElementById('itemDescInput').value = item.description || '';
+        document.getElementById('itemImageUrlInput').value = (item.image && !item.image.startsWith('data:')) ? item.image : '';
+        document.getElementById('itemImgPreview').src = item.image || 'https://placehold.co/150x150/0F2C59/FFFFFF?text=صورة';
+        uploadedBase64Image = (item.image && item.image.startsWith('data:')) ? item.image : '';
+      } else {
+        document.getElementById('itemModalTitle').textContent = 'إضافة صنف جديد';
+        document.getElementById('editItemId').value = '';
+        document.getElementById('itemNameInput').value = '';
+        document.getElementById('itemCategoryInput').value = 'broast';
+        document.getElementById('itemPriceInput').value = '';
+        document.getElementById('itemDescInput').value = '';
+        document.getElementById('itemImageUrlInput').value = '';
+        document.getElementById('itemImgPreview').src = 'https://placehold.co/150x150/0F2C59/FFFFFF?text=صورة';
+      }
+
+      document.getElementById('itemModal').classList.remove('hidden');
+    }
+
+    function closeItemModal() {
+      document.getElementById('itemModal').classList.add('hidden');
+    }
+
+    function handleImageUpload(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(evt) {
+        uploadedBase64Image = evt.target.result;
+        document.getElementById('itemImgPreview').src = uploadedBase64Image;
+        document.getElementById('itemImageUrlInput').value = '';
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function previewImageUrl() {
+      const url = document.getElementById('itemImageUrlInput').value.trim();
+      if (url) {
+        uploadedBase64Image = '';
+        document.getElementById('itemImgPreview').src = url;
+      }
+    }
+
+    function saveMenuItem(e) {
+      e.preventDefault();
+      const id = document.getElementById('editItemId').value;
+      const name = document.getElementById('itemNameInput').value.trim();
+      const category = document.getElementById('itemCategoryInput').value;
+      const price = Number(document.getElementById('itemPriceInput').value);
+      const description = document.getElementById('itemDescInput').value.trim();
+      const urlInput = document.getElementById('itemImageUrlInput').value.trim();
+      const finalImage = uploadedBase64Image || urlInput || 'https://placehold.co/300x300/0F2C59/FFFFFF?text=المهيوب';
+
+      if (id) {
+        const idx = menuItems.findIndex(m => m.id === id);
+        if (idx !== -1) {
+          menuItems[idx] = { ...menuItems[idx], name, category, price, description, image: finalImage };
+          showToast('تم تحديث الصنف بنجاح');
+        }
+      } else {
+        menuItems.unshift({
+          id: Date.now().toString(),
+          name,
+          category,
+          price,
+          description,
+          image: finalImage
+        });
+        showToast('تمت إضافة الصنف الجديد');
+      }
+
+      saveMenuToStorage();
+      renderAdminList();
+      closeItemModal();
+    }
+
+    function deleteMenuItem(id) {
+      menuItems = menuItems.filter(m => m.id !== id);
+      delete cart[id];
+      saveMenuToStorage();
+      renderAdminList();
+      showToast('تم حذف الصنف');
+    }
+
+    // ================== تغيير الرقم السري ==================
+    function openChangePinModal() {
+      document.getElementById('newPinInput').value = '';
+      document.getElementById('changePinModal').classList.remove('hidden');
+    }
+
+    function closeChangePinModal() {
+      document.getElementById('changePinModal').classList.add('hidden');
+    }
+
+    function saveNewPin(e) {
+      e.preventDefault();
+      const newPin = document.getElementById('newPinInput').value.trim();
+      if (newPin.length >= 4) {
+        localStorage.setItem(STORAGE_KEY_PIN, newPin);
+        closeChangePinModal();
+        showToast('تم تغيير الرقم السري بنجاح');
+      }
+    }
+
+    function escapeHtml(str) {
+      if (!str) return '';
+      return str.replace(/[&<>"']/g, m => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+    }
+  </script>
+</body>
+</html>
